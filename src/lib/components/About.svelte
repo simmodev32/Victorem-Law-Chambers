@@ -2,7 +2,8 @@
   import { gsap, ScrollTrigger } from '$lib/gsap.js';
   import { onMount } from 'svelte';
 
-  const words = "A Modern Legal Chambers, with Classical Standards".split(' ');
+const line1 = "A Modern Legal Chambers,".split(' ');
+const line2 = "with Classical Standards.".split(' ');
 
   onMount(() => {
     const wordEls = document.querySelectorAll('.about-word');
@@ -11,12 +12,12 @@
       { opacity: 0.05 },
       {
         opacity: 1,
-        stagger: 0.06,
+        stagger: 0.05,
         ease: 'none',
         scrollTrigger: {
           trigger: '.about-headline',
           start: 'top 100%',
-          end: 'bottom 30%',
+          end: 'bottom 60%',
           scrub: 1,
         }
       }
@@ -67,11 +68,18 @@
 
   <!-- CONTENT -->
   <div class="about-inner">
-<h2 class="about-headline">
-  {#each words as word, i}
-    <span class="about-word">{word}</span>{#if i < words.length - 1}&nbsp;{/if}
-  {/each}
-</h2>
+  <h2 class="about-headline">
+    <span class="about-line">
+      {#each line1 as word, i}
+        <span class="about-word">{word}&nbsp;</span>
+      {/each}
+    </span>
+    <span class="about-line">
+      {#each line2 as word, i}
+        <span class="about-word">{word}&nbsp;</span>
+      {/each}
+    </span>
+  </h2>
 
     <p class="about-sub">
       Victorem Law Chambers combines classical legal tradition with modern strategic thinking — delivering comprehensive counsel across key practice areas to individuals, families and businesses nationwide.
@@ -101,6 +109,10 @@
     z-index: 0;
   }
 
+  .about-line {
+  display: block;
+}
+
   .about-bg {
     width: 100%;
     height: 120%;
@@ -115,9 +127,9 @@
 .about-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(15, 13, 10, 0.55);
-  backdrop-filter: blur(6px) saturate(0.8);
-  -webkit-backdrop-filter: blur(6px) saturate(0.5);
+  background: rgba(15, 13, 10, 0.65);
+  backdrop-filter: blur(7px) saturate(0.8);
+  -webkit-backdrop-filter: blur(7px) saturate(0.5);
 }
 
   /* CONTENT */

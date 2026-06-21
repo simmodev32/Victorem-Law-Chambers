@@ -29,7 +29,7 @@
 
   let active = $state(0);
   let isAnimating = false;
-
+  let videoEl;
 
   function goTo(i) {
     if (isAnimating || i === active) return;

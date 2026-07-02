@@ -17,7 +17,7 @@
         'Commercial dispute resolution and litigation'
       ],
       closing: 'Whether you are launching a new venture, navigating a transaction or resolving a commercial dispute, our corporate team brings the precision and strategic thinking your business demands.',
-      image: '/images/practice-corporate.jpg'
+      image: '/images/practice-corporate.webp'
     },
     {
       id: 'property',
@@ -33,7 +33,7 @@
         'Lease negotiations and renewals'
       ],
       closing: 'Property is where people plant their futures. We make certain the legal ground beneath them is unshakeable — thorough, precise, and fully protected.',
-      image: '/images/practice-property.jpg'
+      image: '/images/practice-property.webp'
     },
     {
       id: 'estate',
@@ -49,7 +49,7 @@
         'Inheritance planning and advice'
       ],
       closing: 'Planning for the future is an act of care for those you love. Our estate team ensures every detail is handled with the discretion and thoroughness it deserves.',
-      image: '/images/practice-estate.jpg'
+      image: '/images/practice-estate.webp'
     },
     {
       id: 'family',
@@ -65,7 +65,7 @@
         'Prenuptial and cohabitation agreements'
       ],
       closing: 'We guide our clients through their hardest moments with clarity, care and a commitment to achieving the best possible outcome for them and their families.',
-      image: '/images/practice-family.jpg'
+      image: '/images/practice-family.webp'
     },
     {
       id: 'civil',
@@ -81,7 +81,7 @@
         'Appeals and judicial review'
       ],
       closing: 'We litigate to win. But we also know when negotiation serves our clients better — and we are equally skilled at both. Every strategy begins and ends with your best interest.',
-      image: '/images/practice-civil.jpg'
+      image: '/images/practice-civil.webp'
     },
     {
       id: 'ip',
@@ -97,7 +97,7 @@
         'IP due diligence for transactions'
       ],
       closing: 'In a knowledge-driven economy, protecting what you create is essential. Our IP team ensures your intellectual assets are properly secured and vigorously defended.',
-      image: '/images/practice-ip.jpg'
+      image: '/images/practice-ip.webp'
     }
   ];
 

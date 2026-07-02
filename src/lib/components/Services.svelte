@@ -163,7 +163,7 @@
       <div class="panel-content">
         <h3 class="panel-heading">{services[active].heading}</h3>
         <p class="panel-desc">{services[active].description}</p>
-        <a href="/practicea" class="panel-btn">Explore Practice Areas</a>
+        <a href="/practice-areas" class="panel-btn">Explore Practice Areas</a>
       </div>
     <div class="panel-image" style="background-image: url('{services[active].image}')">
       <div class="panel-image-overlay"></div>

@@ -1,6 +1,7 @@
 <script>
   import { gsap } from '$lib/gsap.js';
   import { onMount } from 'svelte';
+  import { bookingOpen } from '$lib/stores/booking.js';
 
   onMount(() => {
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
@@ -16,7 +17,7 @@
   <div class="hero-grid-bg"></div>
   <div class="hero-inner">
     <div class="hero-pill">
-      <span>Trinidad & Tobago's Trusted Legal Counsel</span>
+      <span>Your Trusted Legal Counsel</span>
     </div>
 
     <h1 class="hero-headline">
@@ -29,9 +30,8 @@
     </p>
 
     <div class="hero-actions">
-      <a href="#cta" class="btn-primary">Book a Consultation</a>
+      <button onclick={() => bookingOpen.set(true)} class="btn-primary">Book a Consultation</button>    </div>
 
-    </div>
   </div>
 </section>
 
@@ -56,7 +56,7 @@
       linear-gradient(to bottom, #c8bfb0 .2px, transparent .25px);
     background-size: 32px 32px;
     -webkit-mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 30%, transparent 70%);
-    mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 30%, transparent 70%);
+    mask-image: radial-gradient(ellipse 60% 60% at 50% 45%, #000 30%, transparent 70%);
     pointer-events: none;
   }
 
@@ -134,13 +134,71 @@
     background: #333;
   }
 
-  @media (max-width: 768px) {
-    section {
-      padding: 8rem 6vw 6rem;
-    }
-
-    .hero-sub br {
-      display: none;
-    }
+@media (max-width: 768px) {
+  section {
+    padding: 7rem 6vw 5rem;
+    min-height: 100svh;
   }
+
+  
+
+  .hero-grid-bg {
+    background-size: 24px 24px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 90% at 50% 50%, #000 20%, transparent 70%);
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 48%, #000 0%, transparent 70%);
+  }
+
+  .hero-inner {
+    max-width: 100%;
+    margin-bottom: 4rem;
+  }
+
+  .hero-pill {
+    margin-bottom: 1.6rem;
+    padding: .4rem .5rem;
+  }
+
+  .hero-pill span {
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+  }
+
+  .hero-headline {
+    font-size: clamp(2.2rem, 9vw, 3.2rem);
+    margin-bottom: 1.4rem;
+    letter-spacing: 0;
+  }
+
+  .hero-sub {
+    font-size: 0.88rem;
+    max-width: 38ch;
+    margin-bottom: 2.2rem;
+  }
+
+  .hero-sub br {
+    display: none;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  .btn-primary {
+    width: 100%;
+    text-align: center;
+    padding: 1rem 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-headline {
+    font-size: clamp(2rem, 10vw, 2.6rem);
+  }
+
+  .hero-pill span {
+    font-size: 0.58rem;
+  }
+}
 </style>

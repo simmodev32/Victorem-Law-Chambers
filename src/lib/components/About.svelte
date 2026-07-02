@@ -85,12 +85,13 @@ const line2 = "with Classical Standards.".split(' ');
       Victorem Law Chambers combines classical legal tradition with modern strategic thinking — delivering comprehensive counsel across key practice areas to individuals, families and businesses nationwide.
     </p>
 
-    <a href="#" class="about-pill">
-      <span>Learn more about us</span>
-      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <path d="M5 12h14M12 5l7 7-7 7"/>
-      </svg>
-    </a>
+  <a href="/about" class="about-pill">
+    <span>Learn more about us</span>
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M5 12h14M12 5l7 7-7 7"/>
+    </svg>
+  </a>
+  
   </div>
 </section>
 

@@ -2,38 +2,54 @@
   import { gsap, ScrollTrigger } from '$lib/gsap.js';
   import { onMount } from 'svelte';
 
-  const team = [
+const team = [
     {
-      name: 'Dale Montrose ',
-      role: 'Senior Partner',
-      quote: 'The law is not merely a set of rules — it is the architecture of justice. Every case we take is an opportunity to build something that endures.',
-      bio: 'Richard Victorem is the founder and Senior Partner of Victorem Law Chambers, with over 26 years of experience in corporate and civil litigation. Called to the Bar of England & Wales, he has represented clients in matters spanning the Caribbean, UK and North America.',
-      image: '/images/team-richard.jpg',
-      portrait: '/images/team-richard-portrait.jpg'
+      name: 'Dale Montrose',
+      role: 'Principal Attorney',
+      quote: 'We are committed to providing strategic, professional and results-driven legal representation while upholding the highest standards of integrity, advocacy and client service.',
+      bio: 'Dale Montrose is the Principal Attorney of Victorem Law Chambers, with a commitment to excellence and client service that has defined the chambers since its founding.',
+      image: '/images/team-dale.jpg',
+      portrait: '/images/team-dale-portrait.jpg'
     },
     {
-      name: 'Alicia St. Bernard',
-      role: 'Partner — Criminal Defence',
-      quote: 'Every person who walks through our doors deserves counsel that is fearless, precise and unwavering — regardless of the charge they face.',
-      bio: 'Alicia St. Bernard is a criminal defence specialist with a decade of high-profile courtroom experience. Known for her composure under pressure and forensic preparation, she has secured acquittals in some of T&T\'s most complex criminal matters.',
-      image: '/images/team-alicia.jpg',
-      portrait: '/images/team-alicia-portrait.jpg'
+      name: 'Allison Edwards',
+      role: 'Attorney-at-Law',
+      quote: 'Every client deserves counsel that combines legal precision with genuine understanding of their commercial reality.',
+      bio: 'Allison Edwards brings extensive professional experience and a results-driven approach, with particular expertise in Property Law and commercial disputes.',
+      image: '/images/team-allison.jpg',
+      portrait: '/images/team-allison-portrait.jpg'
     },
     {
-      name: 'Marcus Phillip',
-      role: 'Associate — Real Estate & Property',
-      quote: 'Property is where people plant their futures. We make certain the legal ground beneath them is unshakeable.',
-      bio: 'Marcus Phillip is Victorem\'s real estate and conveyancing specialist, renowned for his precision in complex property transactions and land disputes. He has overseen the conveyancing of over 500 properties across Trinidad and Tobago.',
-      image: '/images/team-marcus.jpg',
-      portrait: '/images/team-marcus-portrait.jpg'
+      name: 'Aaron Kurbanali',
+      role: 'Attorney-at-Law',
+      quote: 'Sound judgment, meticulous preparation and effective advocacy — that is how we deliver results that matter.',
+      bio: 'Aaron Kurbanali has over a decade of legal practice, recognised for his professionalism, integrity and commitment to excellence in civil litigation and criminal defence.',
+      image: '/images/team-aaron.jpg',
+      portrait: '/images/team-aaron-portrait.jpg'
     },
     {
-      name: 'Danielle Clarke',
-      role: 'Associate — Family Law & Estates',
-      quote: 'Family law demands not just legal skill but human understanding. We guide our clients through their hardest moments with clarity and care.',
-      bio: 'Danielle Clarke specialises in family law and estate planning, bringing a compassionate yet resolute approach to some of the most sensitive legal matters. She is known for her ability to find resolution where others find only conflict.',
-      image: '/images/team-danielle.jpg',
-      portrait: '/images/team-danielle-portrait.jpg'
+      name: 'Rachel Hamel',
+      role: 'Attorney-at-Law',
+      quote: 'My journey through every level of this profession gives me a perspective on legal matters that very few attorneys can offer.',
+      bio: 'Rachel Hamel brings close to two decades of experience, having worked her way through every tier of the legal profession with remarkable dedication and perseverance.',
+      image: '/images/team-rachel.jpg',
+      portrait: '/images/team-rachel-portrait.jpg'
+    },
+    {
+      name: 'Mylène Findlay-Saunders',
+      role: 'Attorney-at-Law',
+      quote: 'A confident, solution-oriented approach is not a style — it is a responsibility to every client who places their matter in our hands.',
+      bio: 'Mylène Findlay-Saunders practises in civil and family disputes, property and probate matters with a strong focus on litigation and driving meaningful outcomes.',
+      image: '/images/team-mylene.jpg',
+      portrait: '/images/team-mylene-portrait.jpg'
+    },
+    {
+      name: 'Samantha Beharry',
+      role: 'Attorney-at-Law',
+      quote: 'Meticulous attention to detail and a genuine commitment to each client\'s outcome — that is the standard I hold myself to every day.',
+      bio: 'Samantha Beharry was called to the Bar in 2020 and has built a focused practice in Property Law, Family Law and Probate, known for her efficiency and professionalism.',
+      image: '/images/team-samantha.jpg',
+      portrait: '/images/team-samantha-portrait.jpg'
     }
   ];
 
@@ -135,11 +151,11 @@
 
         <p class="member-bio">{team[active].bio}</p>
 
-        <a href="#" class="member-link">
-            More about {team[active].name.split(' ')[0]}
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <a href="/team" class="member-link">
+          Meet the full team
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
+          </svg>
         </a>
       </div>
     <div class="member-portrait">

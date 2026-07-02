@@ -9,7 +9,7 @@
       description: 'Comprehensive counsel for businesses at every stage — from incorporation and governance to M&A transactions and commercial dispute resolution.',
       stat: '300+',
       statLabel: 'Corporate Clients Served',
-      image: '/images/services-corporate.jpg'
+      image: '/images/services-corporate.webp'
     },
     {
       tab: 'Property Law',
@@ -17,7 +17,7 @@
       description: 'Expert guidance on property acquisitions, conveyancing, landlord-tenant disputes and development agreements across Trinidad & Tobago.',
       stat: '500+',
       statLabel: 'Properties Conveyed',
-      image: '/images/services-realestate.jpg'
+      image: '/images/services-realestate.webp'
     },
     {
       tab: 'Estate & Probate',
@@ -25,7 +25,7 @@
       description: 'Thorough estate planning, will drafting and probate administration to protect your legacy and provide clarity for those you leave behind.',
       stat: '1,200+',
       statLabel: 'Estates Administered',
-      image: '/images/services-estates.jpg'
+      image: '/images/services-estates.webp'
     },
     {
       tab: 'Family Law',
@@ -33,7 +33,7 @@
       description: 'Compassionate legal support for divorce, custody, maintenance and adoption matters — handled with care, clarity and full confidentiality.',
       stat: '98%',
       statLabel: 'Client Satisfaction Rate',
-      image: '/images/services-family.jpg'
+      image: '/images/services-family.webp'
     },
     {
       tab: 'Civil Litigation',
@@ -41,7 +41,7 @@
       description: 'Strategic dispute resolution across contractual, tortious and equitable matters. We litigate to win and negotiate from a position of strength.',
       stat: '26+',
       statLabel: 'Years of Courtroom Experience',
-      image: '/images/services-civil.jpg'
+      image: '/images/services-civil.webp'
     },
     {
       tab: 'Intellectual Property',
@@ -49,7 +49,7 @@
       description: 'Protection and enforcement of trademarks, copyrights and patents — safeguarding the creative and commercial assets that define your business.',
       stat: '150+',
       statLabel: 'IP Cases Handled',
-      image: '/images/services-ip.jpg'
+      image: '/images/services-ip.webp'
     }
   ];
 
@@ -163,7 +163,7 @@
       <div class="panel-content">
         <h3 class="panel-heading">{services[active].heading}</h3>
         <p class="panel-desc">{services[active].description}</p>
-        <a href="#cta" class="panel-btn">Request a Consultation</a>
+        <a href="/practicea" class="panel-btn">Explore Practice Areas</a>
       </div>
     <div class="panel-image" style="background-image: url('{services[active].image}')">
       <div class="panel-image-overlay"></div>
@@ -173,6 +173,8 @@
       </div>
     </div>
   </div>
+
+
 
 </section>
 
@@ -230,11 +232,12 @@
   }
 
   /* TABS */
-  .tabs-row {
-    display: flex;
-    margin-bottom: 2rem;
-    gap: 0;
-  }
+.tabs-row {
+  display: flex;
+  margin-bottom: 2rem;
+  gap: 0;
+  align-items: flex-end;
+}
 
   .tab {
     flex: 1;

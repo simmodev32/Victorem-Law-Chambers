@@ -1,12 +1,9 @@
 <script>
-	import favicon from '$lib/assets/favicon.svg';
-	import '../app.css';
-
-	let { children } = $props();
+  import '../app.css';
+  import BookingModal from '$lib/components/BookingModal.svelte';
+  import { bookingOpen } from '$lib/stores/booking.js';
 </script>
 
-<svelte:head>
-	<link rel="icon" href={favicon} />
-</svelte:head>
+<BookingModal />
 
-{@render children()}
+<slot />

@@ -10,7 +10,7 @@
   import Footer from '$lib/components/Footer.svelte';
 </script>
 
-<Navbar />
+<Navbar /> 
 <main>
   <Hero />
   <About />

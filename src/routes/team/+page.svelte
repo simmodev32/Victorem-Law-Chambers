@@ -8,6 +8,10 @@
 
 <svelte:head>
   <title>Our Team | Victorem Law Chambers</title>
+  <meta name="description" content="Meet the attorneys of Victorem Law Chambers — experienced legal counsel across corporate, property, family, and criminal law in Trinidad and Tobago." />
+  <meta property="og:title" content="Our Team | Victorem Law Chambers" />
+  <meta property="og:description" content="Meet the attorneys of Victorem Law Chambers — experienced legal counsel across corporate, property, family, and criminal law in Trinidad and Tobago." />
+  <meta property="og:url" content="https://www.vlctt.co/team" />
 </svelte:head>
 
 <Navbar />

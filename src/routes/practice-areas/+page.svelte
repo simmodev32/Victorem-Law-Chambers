@@ -8,6 +8,10 @@
 
 <svelte:head>
   <title>Practice Areas | Victorem Law Chambers</title>
+  <meta name="description" content="Explore Victorem Law Chambers' practice areas — corporate & commercial law, property law, family law, criminal defence, and wills, trusts & estate planning." />
+  <meta property="og:title" content="Practice Areas | Victorem Law Chambers" />
+  <meta property="og:description" content="Explore Victorem Law Chambers' practice areas — corporate & commercial law, property law, family law, criminal defence, and wills, trusts & estate planning." />
+  <meta property="og:url" content="https://www.vlctt.co/practice-areas" />
 </svelte:head>
 
 <Navbar />

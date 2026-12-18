@@ -10,7 +10,11 @@
   import Footer from '$lib/components/Footer.svelte';
 </script>
 
-<Navbar /> 
+<svelte:head>
+  <meta property="og:url" content="https://www.vlctt.co/" />
+</svelte:head>
+
+<Navbar />
 <main>
   <Hero />
   <About />

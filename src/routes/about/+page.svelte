@@ -14,6 +14,7 @@
   <meta property="og:title" content="About Us | Victorem Law Chambers" />
   <meta property="og:description" content="Learn about Victorem Law Chambers — our story, values, and commitment to strategic, client-focused legal representation in Trinidad and Tobago." />
   <meta property="og:url" content="https://www.vlctt.co/about" />
+  <link rel="canonical" href="https://www.vlctt.co/about" />
 </svelte:head>
 
 <Navbar />

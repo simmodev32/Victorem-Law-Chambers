@@ -1,7 +1,7 @@
 <script>
   import Navbar from '$lib/components/Navbar.svelte';
-  import TeamHero from '$lib/components/team/TeamHero.svelte';
-  import TeamGrid from '$lib/components/team/TeamGrid.svelte';
+  import TeamHero from '$lib/components/team/TeamHeroNoImage.svelte';
+  import TeamGrid from '$lib/components/team/TeamGridNoImage.svelte';
   import CTA from '$lib/components/CTA.svelte';
   import Footer from '$lib/components/Footer.svelte';
 </script>

@@ -1,48 +1,51 @@
 <script>
   import { gsap, ScrollTrigger } from '$lib/gsap.js';
   import { onMount } from 'svelte';
-  
 
-  const testimonials = [
+  const caseStudies = [
     {
-      quote: 'Victorem didn\'t just handle our restructuring, they owned it. Precise, proactive, and completely unflappable.',
-      detail: 'We needed counsel that understood both the legal and commercial dimensions of what we were doing. Victorem delivered on both fronts — thoroughly, precisely, and without a single misstep.',
-      name: 'Tracy Ramsaran',
-      role: 'CEO, Ramsaran Holdings Ltd.',
-      avatar: '/images/testimonial-trevor.jpeg'
+      practice: 'Corporate & Commercial Law',
+      title: 'Corporate Restructuring',
+      challenge: 'A holding company needed to restructure its group entities amid shifting regulatory requirements, without disrupting day-to-day operations.',
+      approach: 'Victorem led the legal workstream end-to-end — reviewing entity structures, drafting the required agreements, and coordinating with the client\'s management team at every stage.',
+      outcome: 'The restructuring was completed on schedule, with full regulatory compliance and no interruption to the business.'
     },
     {
-      quote: 'When I faced criminal charges I didn\'t understand, Victorem stood by me every step of the way. Their composure in court made all the difference.',
-      detail: 'Alicia never once made me feel like a number. She explained every development clearly, prepared me thoroughly, and fought for me with everything she had. The case was dismissed.',
-      name: 'Keisha Modeste',
-      role: 'Private Client',
-      avatar: '/images/testimonial-keisha.jpg'
+      practice: 'Criminal Defence',
+      title: 'Criminal Defence',
+      challenge: 'A private client faced serious charges and needed counsel who could explain the process clearly and build a rigorous defence under pressure.',
+      approach: 'Our team prepared a thorough, evidence-led defence, kept the client informed at every step, and represented them with composure through each stage of proceedings.',
+      outcome: 'The matter concluded in the client\'s favour, with the charges dismissed.'
     },
     {
-      quote: 'Marcus guided us through a disputed land purchase that two other firms had given up on. His attention to detail was remarkable.',
-      detail: 'We had been told the matter was too complicated to resolve. Marcus disagreed. Within four months he had untangled years of documentation and secured our title. Outstanding work.',
-      name: 'Devon & Sheila Baptiste',
-      role: 'Property Clients',
-      avatar: '/images/testimonial-baptiste.jpg'
+      practice: 'Property Law',
+      title: 'Disputed Property Title',
+      challenge: 'A long-running land dispute, previously deemed too complex by other firms, left a family unable to resolve a contested property title.',
+      approach: 'Victorem untangled years of conflicting documentation, engaged the relevant parties, and pursued a clear path to resolution.',
+      outcome: 'Clear title was secured within four months, resolving a dispute that had persisted for years.'
     }
   ];
 
   let active = $state(0);
   let isAnimating = false;
-  let videoEl;
+
+  function handleBarEnd(i, event) {
+    if (!event.animationName.endsWith('loadingBar') || i !== active) return;
+    goTo((active + 1) % caseStudies.length);
+  }
 
   function goTo(i) {
     if (isAnimating || i === active) return;
     isAnimating = true;
 
-    gsap.to('.testimonial-content', {
+    gsap.to('.case-content', {
       opacity: 0,
       y: -20,
       duration: 0.25,
       ease: 'power2.in',
       onComplete: () => {
         active = i;
-        gsap.fromTo('.testimonial-content',
+        gsap.fromTo('.case-content',
           { opacity: 0, y: 20 },
           {
             opacity: 1,
@@ -56,120 +59,161 @@
     });
   }
 
-  function next() {
-    goTo((active + 1) % testimonials.length);
-  }
-
-  function prev() {
-    goTo((active - 1 + testimonials.length) % testimonials.length);
-  }
-
   onMount(() => {
-    gsap.from('.testimonials-header', {
+    gsap.to('.case-bg', {
+      yPercent: 15,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '#case-studies',
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: true
+      }
+    });
+
+    gsap.from('.case-studies-header', {
       opacity: 0,
       y: 30,
       duration: 0.9,
       ease: 'power3.out',
       scrollTrigger: {
-        trigger: '.testimonials-header',
+        trigger: '.case-studies-header',
         start: 'top 80%'
       }
     });
 
-    gsap.from('.testimonials-body', {
+    gsap.from('.case-tabs', {
+      opacity: 0,
+      y: 20,
+      duration: 0.8,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: '.case-tabs',
+        start: 'top 85%'
+      }
+    });
+
+    gsap.from('.case-body', {
       opacity: 0,
       y: 40,
       duration: 1,
       ease: 'power3.out',
       scrollTrigger: {
-        trigger: '.testimonials-body',
+        trigger: '.case-body',
         start: 'top 80%'
       }
     });
   });
 </script>
 
-<section id="testimonials">
+<section id="case-studies">
+  <div class="case-bg-wrap">
+    <div class="case-bg"></div>
+    <div class="case-overlay"></div>
+  </div>
+
   <div class="section-inner">
 
     <!-- HEADER -->
-    <div class="testimonials-header">
+    <div class="case-studies-header">
       <div class="section-eyebrow">
         <div class="eyebrow-line"></div>
-        <span>Testimonials</span>
+        <span>Case Studies</span>
       </div>
-      <h2 class="section-title">What our clients say.</h2>
+      <h2 class="section-title">Results that speak for themselves.</h2>
+    </div>
+
+    <!-- TABS -->
+    <div class="case-tabs">
+      {#each caseStudies as study, i}
+        <button
+          class="case-tab"
+          class:active={active === i}
+          onclick={() => goTo(i)}
+        >
+          <div class="tab-practice-wrap">
+            <span class="tab-practice">{study.practice}</span>
+            <div class="tab-indicator-track">
+              <div
+                class="tab-indicator"
+                onanimationend={(e) => handleBarEnd(i, e)}
+              ></div>
+            </div>
+          </div>
+          <span class="tab-title">{study.title}</span>
+        </button>
+      {/each}
     </div>
 
     <!-- BODY -->
-    <div class="testimonials-body">
+    <div class="case-body">
+      <div class="case-panel">
+        <div class="case-content">
 
-<!-- LEFT: VIDEO -->
-<div class="video-panel">
-  <video
-    bind:this={videoEl}
-    src="/videos/testimonial.mp4"
-    muted
-    loop
-    playsinline
-    class="testimonial-video"
-  ></video>
-  <div class="video-overlay"></div>
-
-    <div class="play-overlay">
-      <button class="play-btn" aria-label="Play video">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <polygon points="5,3 19,12 5,21"/>
-        </svg>
-      </button>
-      <span class="play-label">Play Tracy's Video</span>
-    </div>
-
-</div>
-
-      <!-- RIGHT: TESTIMONIAL -->
-    <div class="testimonial-right">
-        <div class="testimonial-content">
-            <div class="testimonial-top">
-                <div class="quote-mark">"</div>
-                <blockquote class="testimonial-quote">
-                {testimonials[active].quote}
-                </blockquote>
-            </div>
-
-            <div class="testimonial-bottom">
-                <p class="testimonial-detail">
-                {testimonials[active].detail}
-                </p>
-                <div class="testimonial-author">
-                <div
-                    class="author-avatar"
-                    style="background-image: url('{testimonials[active].avatar}')"
-                ></div>
-                <div class="author-info">
-                    <span class="author-name">{testimonials[active].name}</span>
-                    <span class="author-role">{testimonials[active].role}</span>
-                </div>
-            </div>
+          <div class="case-block">
+            <span class="case-label">Challenge</span>
+            <p class="case-text">{caseStudies[active].challenge}</p>
           </div>
+
+          <div class="case-block">
+            <span class="case-label">Approach</span>
+            <p class="case-text">{caseStudies[active].approach}</p>
+          </div>
+
+          <div class="case-block case-outcome">
+            <span class="case-label">Outcome</span>
+            <p class="case-text">{caseStudies[active].outcome}</p>
+          </div>
+
         </div>
+      </div>
     </div>
+
   </div>
 </section>
 
 <style>
   section {
-    background: #F0EBE1;
+    position: relative;
+    background: #1A1A1A;
     padding: 7rem 0;
+    overflow: hidden;
+  }
+
+  /* BG */
+  .case-bg-wrap {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .case-bg {
+    position: absolute;
+    inset: -10%;
+    background-image: url('/images/about-bg22.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-color: #1a1a1a;
+    filter: blur(14px);
+    transform: scale(1.1);
+    will-change: transform;
+  }
+
+  .case-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 8, 6, 0.72);
   }
 
   .section-inner {
+    position: relative;
+    z-index: 1;
     padding: 0 5vw;
   }
 
   /* HEADER */
-  .testimonials-header {
-    margin-bottom: 4rem;
+  .case-studies-header {
+    margin-bottom: 3rem;
   }
 
   .section-eyebrow {
@@ -199,218 +243,172 @@
     font-size: clamp(2rem, 3.5vw, 2.6rem);
     font-weight: 500;
     line-height: 1.1;
-    color: #1A1A1A;
+    color: #F0EBE1;
   }
 
-  /* BODY */
-  .testimonials-body {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+  /* TABS */
+  .case-tabs {
+    display: flex;
     gap: 1rem;
-    align-items: stretch;
+    margin-bottom: 0;
   }
 
-  /* VIDEO */
-.video-panel {
-  position: relative;
-  width: 100%;
-  max-width: 420px;
-  border-radius: 8px;
-  overflow: hidden;
-  aspect-ratio: 3/4;
-}
-
-.testimonial-video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-  .video-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      to top,
-      rgba(.5,.5,.3,0.1) 100%,
-      transparent 50%
-    );
-    pointer-events: none;
-  }
-
-  /* RIGHT */
-.testimonials-body {
-  display: grid;
-  grid-template-columns: 420px 1fr;
-  gap: 4rem;
-  align-items: stretch;
-}
-
-.testimonial-right {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 0rem 0;
-}
-
-.testimonial-content {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
-.testimonial-top {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.testimonial-bottom {
-  margin-top: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-  .quote-mark {
-    font-family: 'Newsreader', serif;
-    font-size: 3.5rem;
-    color: #C9A84C;
-    line-height: 0.8;
-  }
-
-  .testimonial-quote {
-    font-family: "Hedvig Letters Serif", serif;
-    font-size: clamp(1.4rem, 2.5vw, 1.8rem);
-    font-weight: 500;
-    line-height: 1.45;
-    color: #1A1A1A;
-    font-style: normal;
-  }
-
-.testimonial-detail {
-  font-family: 'Google Sans Flex', sans-serif;
-  font-size: 0.88rem;
-  line-height: 1.85;
-  color: #6B6560;
-  max-width: 36rem;
-  padding-bottom: 1.5rem;
-}
-
-  /* AUTHOR */
-.testimonial-author {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid rgba(0,0,0,0.08);
-}
-
-  .author-avatar {
-    width: 3rem;
-    height: 3rem;
-    border-radius: 50%;
-    background-size: cover;
-    background-position: center;
-    background-color: #c5bdb5;
-    flex-shrink: 0;
-  }
-
-  .author-info {
+  .case-tab {
+    flex: 0 1 auto;
+    background: none;
+    border: none;
+    padding: 1.4rem 1.2rem;
+    text-align: left;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.2s;
     display: flex;
     flex-direction: column;
-    gap: 0.2rem;
+    align-items: flex-start;
+    gap: 0.3rem;
   }
 
-  .author-name {
-    font-family: 'Google Sans Flex', sans-serif;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: #1A1A1A;
+  .case-tab:hover {
+    background: rgba(240,235,225,0.04);
   }
 
-  .author-role {
+  .tab-practice-wrap {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 0.5rem;
+  }
+
+  .tab-practice {
     font-family: 'Google Sans Flex', sans-serif;
-    font-size: 0.72rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(240,235,225,0.4);
+    transition: color 0.2s;
+    white-space: nowrap;
+  }
+
+  .tab-title {
+    font-family: "Hedvig Letters Serif", serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: rgba(240,235,225,0.55);
+    transition: color 0.2s;
+  }
+
+  .case-tab.active .tab-title {
+    color: #F0EBE1;
+  }
+
+  .case-tab.active .tab-practice {
     color: #C9A84C;
-    letter-spacing: 0.06em;
   }
 
-.play-overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1.2rem;
-  cursor: pointer;
-  background: rgba(0,0,0,0.15);
-  transition: background 0.2s;
-}
-
-.play-overlay:hover {
-  background: rgba(0,0,0,0.25);
-}
-
-.play-btn {
-  width: 3rem;
-  height: 3rem;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.92);
-  border: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: transform 0.2s, background 0.2s;
-}
-
-.play-btn:hover {
-  transform: scale(1.06);
-  background: #fff;
-}
-
-.play-btn svg {
-  width: 1.4rem;
-  height: 1.4rem;
-  fill: #1A1A1A;
-  margin-left: 0.2rem;
-}
-
-.play-label {
-  font-family: 'Google Sans Flex', sans-serif;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #fff;
-}
-
- @media (max-width: 1024px) {
-  .testimonials-body {
-    grid-template-columns: 1fr;
-    gap: 3rem;
-  }
-}
-
-@media (max-width: 768px) {
-  section {
-    padding: 5rem 0;
-  }
-
-  .section-inner {
-    padding: 0 5vw;
+  .tab-indicator-track {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: rgba(240,235,225,0.1);
     overflow: hidden;
   }
 
-  .testimonial-quote {
-    font-size: 1.3rem;
+  .tab-indicator {
+    height: 100%;
+    width: 100%;
+    background: #C9A84C;
+    transform: scaleX(0);
+    transform-origin: left;
   }
 
-  .testimonial-right {
-    min-height: 60vh;
+  .case-tab.active .tab-indicator {
+    animation: loadingBar 6s linear forwards;
   }
 
+  @keyframes loadingBar {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  /* BODY */
+  .case-body {
+    padding-top: 3.5rem;
+  }
+
+  .case-panel {
+    background: rgba(240,235,225,0.06);
+    border: 1px solid rgba(240,235,225,0.1);
+    border-radius: 12px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    padding: 3rem;
+  }
+
+  .case-content {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+  }
+
+  .case-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding-top: 1.4rem;
+    border-top: 2px solid rgba(240,235,225,0.15);
+  }
+
+  .case-outcome {
+    border-top-color: #C9A84C;
+  }
+
+  .case-label {
+    font-family: 'Google Sans Flex', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #C9A84C;
+    font-weight: 600;
+  }
+
+  .case-text {
+    font-family: 'Google Sans Flex', sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.85;
+    color: rgba(240,235,225,0.75);
+  }
+
+  @media (max-width: 1024px) {
+    .case-tabs {
+      flex-wrap: wrap;
+    }
+
+    .case-tab {
+      flex: 1 1 50%;
+    }
+
+    .case-content {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    section {
+      padding: 5rem 0;
+    }
+
+    .case-tab {
+      flex: 1 1 100%;
+    }
+
+    .case-body {
+      padding-top: 2.5rem;
+    }
+
+    .case-panel {
+      padding: 1.8rem;
+    }
   }
 </style>
